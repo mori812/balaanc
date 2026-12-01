@@ -8,8 +8,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="balaanc" />
-  <link id="pwa-manifest" rel="manifest" />
-  <link id="apple-touch-icon" rel="apple-touch-icon" />
   <title>balaanc</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,17 +112,17 @@
     body.theme-light input[type="range"]::-webkit-slider-runnable-track { background: #D1D5DB; }
     body.theme-light input[type="range"]::-webkit-slider-thumb { border-color: #FFFFFF; }
 
+    /* Безопасный отступ сверху под статус-бар Android/iOS */
+    header {
+      padding-top: max(32px, calc(12px + env(safe-area-inset-top, 0px))) !important;
+    }
+
     .accent-bg-solid { background-color: var(--accent) !important; color: var(--accent-contrast) !important; }
     .accent-bg-soft { background-color: var(--accent-bg) !important; border-color: var(--accent-border) !important; }
     .accent-text { color: var(--accent-soft) !important; }
     body.theme-light .accent-text { color: var(--accent) !important; }
     .accent-border-active { border-color: var(--accent) !important; box-shadow: 0 0 0 1px var(--accent-border) !important; }
-    .safe-text {
-      min-width: 0;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-      hyphens: auto;
-    }
+
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
@@ -138,10 +136,10 @@
       touch-action: manipulation;
     }
     .btn-smooth {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.28s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.25s ease,
+                  border-color 0.25s ease,
+                  opacity 0.25s ease;
     }
     .btn-smooth:active {
       transform: scale(0.975);
@@ -168,83 +166,32 @@
       border: 3px solid #090B0E;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
       margin-top: -7px;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    input[type="range"]::-webkit-slider-thumb:active {
-      transform: scale(1.12);
-    }
-    input[type="range"].amber-slider::-webkit-slider-thumb {
-      background: #F59E0B;
-      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
     }
     @keyframes slideUp {
       from { transform: translate3d(0, 28px, 0); opacity: 0; }
       to { transform: translate3d(0, 0, 0); opacity: 1; }
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translate3d(0, 8px, 0); }
+      from { opacity: 0; transform: translate3d(0, 6px, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
-    @keyframes tabSlideRight {
-      from { opacity: 0; transform: translate3d(34px, 0, 0) scale(0.985); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @keyframes tabSlideLeft {
-      from { opacity: 0; transform: translate3d(-34px, 0, 0) scale(0.985); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @keyframes tabExitLeft {
-      from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-      to { opacity: 0; transform: translate3d(-24px, 0, 0) scale(0.985); }
-    }
-    @keyframes tabExitRight {
-      from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-      to { opacity: 0; transform: translate3d(24px, 0, 0) scale(0.985); }
-    }
-    @keyframes softSwitch {
-      from { opacity: 0.72; transform: scale(0.994); }
-      to { opacity: 1; transform: scale(1); }
-    }
     .animate-slide-up {
-      animation: slideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      will-change: transform, opacity;
+      animation: slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .animate-fade-in {
-      animation: fadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      will-change: transform, opacity;
-    }
-    .animate-tab-right {
-      animation: tabSlideRight 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      will-change: transform, opacity;
-    }
-    .animate-tab-left {
-      animation: tabSlideLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      will-change: transform, opacity;
-    }
-    .animate-exit-left {
-      animation: tabExitLeft 0.16s cubic-bezier(0.4, 0, 1, 1) forwards;
-      will-change: transform, opacity;
-      pointer-events: none;
-    }
-    .animate-exit-right {
-      animation: tabExitRight 0.16s cubic-bezier(0.4, 0, 1, 1) forwards;
-      will-change: transform, opacity;
-      pointer-events: none;
-    }
-    .animate-soft-switch {
-      animation: softSwitch 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .nav-btn {
       position: relative;
       z-index: 1;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  color 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      color: var(--text-muted);
+      transition: color 0.25s ease;
     }
-    .nav-btn svg {
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    .nav-btn.is-active {
+      color: var(--accent-soft);
     }
-    .nav-btn.is-active svg {
-      transform: translateY(-2px) scale(1.1);
+    body.theme-light .nav-btn.is-active {
+      color: var(--accent);
     }
     #nav-pill {
       position: absolute;
@@ -253,23 +200,9 @@
       left: 0;
       width: calc(25% - 3px);
       border-radius: 0.75rem;
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
       z-index: 0;
-    }
-    .modal-backdrop {
-      opacity: 0;
-      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .modal-backdrop.is-open {
-      opacity: 1;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
     }
   </style>
 </head>
@@ -278,7 +211,7 @@
   <!-- Мобильный контейнер -->
   <div id="app-shell" style="height: 100vh; height: 100dvh;" class="w-full sm:w-[430px] sm:!h-[860px] bg-[#090B0E] sm:rounded-[40px] sm:border-[8px] sm:border-[#1B212C] sm:shadow-2xl overflow-hidden flex flex-col relative">
     <!-- Верхняя шапка -->
-    <header class="px-5 pt-3 pb-2.5 bg-[#090B0E]/98 border-b border-white/[0.07] flex items-center justify-between shrink-0 z-20">
+    <header class="px-5 pb-2.5 bg-[#090B0E]/98 border-b border-white/[0.07] flex items-center justify-between shrink-0 z-20">
       <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-xl accent-bg-soft border accent-text flex items-center justify-center font-extrabold text-sm">
           b
@@ -288,20 +221,20 @@
           <div id="header-subtitle" class="text-[10px] font-medium text-[#9A958C]">План без дыр и стресса</div>
         </div>
       </div>
-      <button id="header-settings-btn" type="button" onclick="navigate('settings')" title="Настройки темы и параметров семьи" class="btn-smooth px-2.5 py-1.5 rounded-xl bg-[#11151B] border border-white/[0.08] text-[11px] font-semibold text-[#9A958C] hover:text-[#F3EFE6] hover:bg-[#161B23] flex items-center gap-1.5">
+      <button id="header-settings-btn" type="button" onclick="navigate('settings')" class="btn-smooth px-2.5 py-1.5 rounded-xl bg-[#11151B] border border-white/[0.08] text-[11px] font-semibold text-[#9A958C] hover:text-[#F3EFE6] flex items-center gap-1.5">
         <svg class="w-3.5 h-3.5 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Настройки</span>
       </button>
     </header>
 
     <!-- Основная область прокрутки -->
-    <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar pb-24"></main>
+    <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar pb-28 px-4 pt-4"></main>
 
     <!-- Нижняя панель навигации -->
     <nav id="bottom-nav" style="padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));" class="absolute bottom-0 inset-x-0 bg-[#11151B] border-t border-white/[0.08] px-2 pt-1.5 z-30">
       <div class="relative grid grid-cols-4 gap-1">
         <div id="nav-pill" class="accent-bg-soft border"></div>
-        <button type="button" onclick="navigate('today')" data-tab="today" class="nav-btn btn-smooth flex flex-col items-center justify-center py-1.5 rounded-xl">
+        <button type="button" onclick="navigate('today')" data-tab="today" class="nav-btn btn-smooth flex flex-col items-center justify-center py-1.5 rounded-xl is-active">
           <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           <span class="text-[10px] font-bold">Сегодня</span>
         </button>
@@ -321,19 +254,19 @@
     </nav>
 
     <!-- Модальное окно «Учёт по остатку на карте» -->
-    <div id="balance-modal" onclick="if(event.target===this) closeModal('balance-modal')" class="modal-backdrop hidden fixed inset-0 sm:absolute bg-black/80 z-50 flex items-end justify-center">
+    <div id="balance-modal" onclick="if(event.target===this) closeModal('balance-modal')" class="hidden fixed inset-0 sm:absolute bg-black/80 z-50 flex items-end justify-center">
       <div class="w-full bg-[#11151B] border-t border-white/[0.1] rounded-t-3xl p-5 pb-8 shadow-2xl animate-slide-up">
         <div class="w-10 h-1.5 bg-white/15 rounded-full mx-auto mb-4"></div>
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-base font-extrabold text-[#F3EFE6]">Учёт по остатку на карте</h3>
-          <button type="button" onclick="closeModal('balance-modal')" class="w-8 h-8 rounded-full bg-[#161B23] border border-white/[0.08] flex items-center justify-center text-[#9A958C] hover:text-[#F3EFE6]">✕</button>
+          <button type="button" onclick="closeModal('balance-modal')" class="w-8 h-8 rounded-full bg-[#161B23] border border-white/[0.08] flex items-center justify-center text-[#9A958C]">✕</button>
         </div>
         <p class="text-xs text-[#9A958C] mb-4 leading-relaxed">
-          Не нужно помнить чеки. Введите, сколько денег осталось на карте из доступного пула расходов (сейчас по расчётам: <strong id="expected-pool-label" class="accent-text">0 ₽</strong>).
+          Введите, сколько денег осталось на карте из доступного пула расходов (сейчас по расчётам: <strong id="expected-pool-label" class="accent-text">0 ₽</strong>).
         </p>
         <div class="mb-4">
           <label class="block text-[11px] font-bold text-[#9A958C] uppercase mb-1.5">Фактический остаток на карте (₽)</label>
-          <input id="card-balance-input" type="number" inputmode="numeric" placeholder="Например: 65200" class="w-full text-2xl font-extrabold text-[#F3EFE6] placeholder:text-[#9A958C]/40 bg-[#161B23] border border-white/[0.1] rounded-2xl px-4 py-3 focus:outline-none" />
+          <input id="card-balance-input" type="number" inputmode="numeric" placeholder="Например: 65200" class="w-full text-2xl font-extrabold text-[#F3EFE6] bg-[#161B23] border border-white/[0.1] rounded-2xl px-4 py-3 focus:outline-none" />
         </div>
         <div class="mb-5">
           <label class="block text-[11px] font-bold text-[#9A958C] uppercase mb-1.5">Куда отнести разницу</label>
@@ -350,26 +283,26 @@
     </div>
 
     <!-- Модальное окно «+ Пришли деньги» -->
-    <div id="income-modal" onclick="if(event.target===this) closeModal('income-modal')" class="modal-backdrop hidden fixed inset-0 sm:absolute bg-black/80 z-50 flex items-end justify-center">
+    <div id="income-modal" onclick="if(event.target===this) closeModal('income-modal')" class="hidden fixed inset-0 sm:absolute bg-black/80 z-50 flex items-end justify-center">
       <div class="w-full bg-[#11151B] border-t border-white/[0.1] rounded-t-3xl p-5 pb-8 shadow-2xl animate-slide-up">
         <div class="w-10 h-1.5 bg-white/15 rounded-full mx-auto mb-4"></div>
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-base font-extrabold text-[#F3EFE6]">Пришли деньги</h3>
-          <button type="button" onclick="closeModal('income-modal')" class="w-8 h-8 rounded-full bg-[#161B23] border border-white/[0.08] flex items-center justify-center text-[#9A958C] hover:text-[#F3EFE6]">✕</button>
+          <button type="button" onclick="closeModal('income-modal')" class="w-8 h-8 rounded-full bg-[#161B23] border border-white/[0.08] flex items-center justify-center text-[#9A958C]">✕</button>
         </div>
         <p class="text-xs text-[#9A958C] mb-3 leading-relaxed">
-          Укажите сумму внепланового поступления (премия, подработка, кэшбэк) — система добавит её в бюджет без путаницы.
+          Укажите сумму внепланового поступления (премия, подработка, кэшбэк).
         </p>
         <div class="flex gap-2 mb-3">
-          <button type="button" onclick="setExtraIncomePreset(3000)" class="btn-smooth flex-1 py-2 rounded-xl bg-[#161B23] hover:bg-[#1E2530] border border-white/[0.08] text-xs font-bold text-[#F3EFE6]">+3 000 ₽</button>
-          <button type="button" onclick="setExtraIncomePreset(10000)" class="btn-smooth flex-1 py-2 rounded-xl bg-[#161B23] hover:bg-[#1E2530] border border-white/[0.08] text-xs font-bold text-[#F3EFE6]">+10 000 ₽</button>
-          <button type="button" onclick="setExtraIncomePreset(25000)" class="btn-smooth flex-1 py-2 rounded-xl bg-[#161B23] hover:bg-[#1E2530] border border-white/[0.08] text-xs font-bold text-[#F3EFE6]">+25 000 ₽</button>
+          <button type="button" onclick="setExtraIncomePreset(3000)" class="btn-smooth flex-1 py-2 rounded-xl bg-[#161B23] border border-white/[0.08] text-xs font-bold text-[#F3EFE6]">+3 000 ₽</button>
+          <button type="button" onclick="setExtraIncomePreset(10000)" class="btn-smooth flex-1 py-2 rounded-xl bg-[#161B23] border border-white/[0.08] text-xs font-bold text-[#F3EFE6]">+10 000 ₽</button>
+          <button type="button" onclick="setExtraIncomePreset(25000)" class="btn-smooth flex-1 py-2 rounded-xl bg-[#161B23] border border-white/[0.08] text-xs font-bold text-[#F3EFE6]">+25 000 ₽</button>
         </div>
         <div class="mb-4">
-          <input id="extra-income-input" type="number" inputmode="numeric" placeholder="Сумма поступления (₽)" class="w-full text-2xl font-extrabold text-[#F3EFE6] placeholder:text-[#9A958C]/40 bg-[#161B23] border border-white/[0.1] rounded-2xl px-4 py-3 focus:outline-none" />
+          <input id="extra-income-input" type="number" inputmode="numeric" placeholder="Сумма поступления (₽)" class="w-full text-2xl font-extrabold text-[#F3EFE6] bg-[#161B23] border border-white/[0.1] rounded-2xl px-4 py-3 focus:outline-none" />
         </div>
         <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="submitExtraIncome('reserve')" class="btn-smooth py-3.5 px-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/20 border border-amber-400/30 text-[#FBBF24] font-extrabold text-xs">
+          <button type="button" onclick="submitExtraIncome('reserve')" class="btn-smooth py-3.5 px-3 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-[#FBBF24] font-extrabold text-xs">
             Всё в резерв
           </button>
           <button type="button" onclick="submitExtraIncome('distribute')" class="btn-smooth py-3.5 px-3 rounded-2xl accent-bg-solid font-extrabold text-xs shadow-lg">
@@ -380,4 +313,655 @@
     </div>
 
     <!-- Модальное окно «+ Новая целевая копилка» -->
-    <div id="goal-modal" onclick="if(event.target===this) closeModal('goal-modal')" class="modal-backdrop hidden fixed inset-0 sm:absolute bg-black/80 z-50 flex
+    <div id="goal-modal" onclick="if(event.target===this) closeModal('goal-modal')" class="hidden fixed inset-0 sm:absolute bg-black/80 z-50 flex items-end justify-center">
+      <div class="w-full bg-[#11151B] border-t border-white/[0.1] rounded-t-3xl p-5 pb-8 shadow-2xl animate-slide-up">
+        <div class="w-10 h-1.5 bg-white/15 rounded-full mx-auto mb-4"></div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-extrabold text-[#F3EFE6]">Новая цель / копилка</h3>
+          <button type="button" onclick="closeModal('goal-modal')" class="w-8 h-8 rounded-full bg-[#161B23] border border-white/[0.08] flex items-center justify-center text-[#9A958C]">✕</button>
+        </div>
+        <div class="space-y-3 mb-5">
+          <div>
+            <label class="block text-[11px] font-bold text-[#9A958C] uppercase mb-1">Название цели</label>
+            <input id="goal-title-input" type="text" placeholder="Например: Отпуск или подушка" class="w-full text-sm font-semibold text-[#F3EFE6] bg-[#161B23] border border-white/[0.1] rounded-2xl px-3.5 py-3 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#9A958C] uppercase mb-1">Нужная сумма (₽)</label>
+            <input id="goal-target-input" type="number" inputmode="numeric" placeholder="100000" class="w-full text-lg font-extrabold text-[#F3EFE6] bg-[#161B23] border border-white/[0.1] rounded-2xl px-3.5 py-3 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#9A958C] uppercase mb-1">Уже накоплено (₽)</label>
+            <input id="goal-saved-input" type="number" inputmode="numeric" value="0" class="w-full text-lg font-extrabold text-[#F3EFE6] bg-[#161B23] border border-white/[0.1] rounded-2xl px-3.5 py-3 focus:outline-none" />
+          </div>
+        </div>
+        <button type="button" onclick="submitNewGoal()" class="btn-smooth w-full py-3.5 rounded-2xl accent-bg-solid font-extrabold text-sm shadow-lg">
+          Создать копилку
+        </button>
+      </div>
+    </div>
+
+    <!-- Всплывающее уведомление -->
+    <div id="toast" class="pointer-events-none opacity-0 transition-opacity duration-300 fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-[#161B23] border border-white/[0.12] text-[#F3EFE6] text-xs font-bold px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'balaanc_app_state_v1';
+
+    const DEFAULT_STATE = {
+      tab: 'today',
+      theme: 'dark',
+      accent: 'emerald',
+      income: 120000,
+      extraIncome: 0,
+      mandatory: 45000,
+      reserve: 15000,
+      pct: {
+        basket: 50,
+        free: 30,
+        target: 20
+      },
+      spent: {
+        basket: 0,
+        free: 0,
+        target: 0
+      },
+      transactions: [],
+      goals: [
+        { id: 1, title: 'Финансовая подушка', target: 150000, saved: 35000 }
+      ],
+      simAmount: 25000
+    };
+
+    const ACCENTS = {
+      emerald: { main: '#10B981', soft: '#34D399', bg: 'rgba(16, 185, 129, 0.14)', border: 'rgba(52, 211, 153, 0.30)' },
+      amber:   { main: '#F59E0B', soft: '#FBBF24', bg: 'rgba(245, 158, 11, 0.14)', border: 'rgba(251, 191, 36, 0.30)' },
+      sky:     { main: '#0EA5E9', soft: '#38BDF8', bg: 'rgba(14, 165, 233, 0.14)', border: 'rgba(56, 189, 248, 0.30)' },
+      violet:  { main: '#8B5CF6', soft: '#A78BFA', bg: 'rgba(139, 92, 246, 0.14)', border: 'rgba(167, 139, 250, 0.30)' }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          pct: { ...DEFAULT_STATE.pct, ...(parsed.pct || {}) },
+          spent: { ...DEFAULT_STATE.spent, ...(parsed.spent || {}) },
+          transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+          goals: Array.isArray(parsed.goals) ? parsed.goals : DEFAULT_STATE.goals
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function fmt(num) {
+      return Math.round(Number(num) || 0).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function applyAppearance() {
+      document.body.classList.toggle('theme-light', state.theme === 'light');
+      const ac = ACCENTS[state.accent] || ACCENTS.emerald;
+      const root = document.documentElement;
+      root.style.setProperty('--accent', ac.main);
+      root.style.setProperty('--accent-soft', ac.soft);
+      root.style.setProperty('--accent-bg', ac.bg);
+      root.style.setProperty('--accent-border', ac.border);
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) metaTheme.setAttribute('content', state.theme === 'light' ? '#F6F7F9' : '#090B0E');
+    }
+
+    function getBudgetMetrics() {
+      const totalIncome = (Number(state.income) || 0) + (Number(state.extraIncome) || 0);
+      const mandatory = Number(state.mandatory) || 0;
+      const reserve = Number(state.reserve) || 0;
+      const distributable = Math.max(0, totalIncome - mandatory - reserve);
+
+      const planBasket = Math.round(distributable * (state.pct.basket / 100));
+      const planFree = Math.round(distributable * (state.pct.free / 100));
+      const planTarget = Math.max(0, distributable - planBasket - planFree);
+
+      const remBasket = planBasket - (Number(state.spent.basket) || 0);
+      const remFree = planFree - (Number(state.spent.free) || 0);
+      const remTarget = planTarget - (Number(state.spent.target) || 0);
+      const totalPoolLeft = Math.max(0, remBasket + remFree + remTarget);
+
+      const now = new Date();
+      const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      const daysLeft = Math.max(1, daysInMonth - now.getDate() + 1);
+      const dailyLimit = Math.floor(totalPoolLeft / daysLeft);
+
+      return {
+        totalIncome,
+        mandatory,
+        reserve,
+        distributable,
+        planBasket,
+        planFree,
+        planTarget,
+        remBasket,
+        remFree,
+        remTarget,
+        totalPoolLeft,
+        daysLeft,
+        dailyLimit
+      };
+    }
+
+    function navigate(tab) {
+      state.tab = tab;
+      saveState();
+      updateNavUI();
+      render();
+      const main = document.getElementById('main-content');
+      if (main) main.scrollTop = 0;
+    }
+
+    function updateNavUI() {
+      const tabs = ['today', 'plan', 'ai', 'settings'];
+      const idx = Math.max(0, tabs.indexOf(state.tab));
+      const pill = document.getElementById('nav-pill');
+      if (pill) {
+        pill.style.transform = `translateX(${idx * 100}%)`;
+      }
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.tab === state.tab);
+      });
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (id === 'balance-modal') {
+        const m = getBudgetMetrics();
+        const lbl = document.getElementById('expected-pool-label');
+        if (lbl) lbl.textContent = fmt(m.totalPoolLeft);
+        const inp = document.getElementById('card-balance-input');
+        if (inp) inp.value = '';
+      }
+      el.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function addExpense(amount, cat = 'basket', note = '') {
+      const val = Math.round(Number(amount) || 0);
+      if (val <= 0) {
+        showToast('Введите сумму расхода');
+        return;
+      }
+      state.spent[cat] = (Number(state.spent[cat]) || 0) + val;
+      const catNames = { basket: 'Корзина', free: 'Свободные', target: 'Целевой фонд' };
+      state.transactions.unshift({
+        id: Date.now(),
+        type: 'expense',
+        amount: val,
+        cat,
+        title: note || catNames[cat] || 'Расход',
+        date: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+      });
+      if (state.transactions.length > 25) state.transactions.pop();
+      saveState();
+      render();
+      showToast(`Списано ${fmt(val)}`);
+    }
+
+    function submitQuickExpense() {
+      const amtEl = document.getElementById('quick-expense-amt');
+      const catEl = document.getElementById('quick-expense-cat');
+      const noteEl = document.getElementById('quick-expense-note');
+      if (!amtEl) return;
+      addExpense(amtEl.value, catEl ? catEl.value : 'basket', noteEl ? noteEl.value.trim() : '');
+      amtEl.value = '';
+      if (noteEl) noteEl.value = '';
+    }
+
+    function submitCardBalance() {
+      const inp = document.getElementById('card-balance-input');
+      const catEl = document.getElementById('card-balance-cat');
+      if (!inp || inp.value === '') {
+        showToast('Укажите остаток на карте');
+        return;
+      }
+      const actual = Math.max(0, Math.round(Number(inp.value) || 0));
+      const m = getBudgetMetrics();
+      const diff = m.totalPoolLeft - actual;
+      closeModal('balance-modal');
+      if (diff > 0) {
+        addExpense(diff, catEl ? catEl.value : 'basket', 'Сверка по карте');
+      } else if (diff < 0) {
+        state.extraIncome += Math.abs(diff);
+        saveState();
+        render();
+        showToast(`Добавлено к пулу: +${fmt(Math.abs(diff))}`);
+      } else {
+        showToast('Остаток совпадает с планом');
+      }
+    }
+
+    function setExtraIncomePreset(val) {
+      const inp = document.getElementById('extra-income-input');
+      if (inp) inp.value = val;
+    }
+
+    function submitExtraIncome(mode) {
+      const inp = document.getElementById('extra-income-input');
+      const val = Math.round(Number(inp ? inp.value : 0) || 0);
+      if (val <= 0) {
+        showToast('Введите сумму поступления');
+        return;
+      }
+      if (mode === 'reserve') {
+        state.income += val;
+        state.reserve += val;
+      } else {
+        state.extraIncome += val;
+      }
+      state.transactions.unshift({
+        id: Date.now(),
+        type: 'income',
+        amount: val,
+        title: mode === 'reserve' ? 'Поступление в резерв' : 'Поступление в бюджет',
+        date: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+      });
+      if (inp) inp.value = '';
+      closeModal('income-modal');
+      saveState();
+      render();
+      showToast(`Зачислено +${fmt(val)}`);
+    }
+
+    function submitNewGoal() {
+      const titleEl = document.getElementById('goal-title-input');
+      const targetEl = document.getElementById('goal-target-input');
+      const savedEl = document.getElementById('goal-saved-input');
+      const title = (titleEl ? titleEl.value : '').trim() || 'Новая цель';
+      const target = Math.max(1000, Math.round(Number(targetEl ? targetEl.value : 0) || 0));
+      const saved = Math.max(0, Math.round(Number(savedEl ? savedEl.value : 0) || 0));
+      state.goals.push({ id: Date.now(), title, target, saved });
+      if (titleEl) titleEl.value = '';
+      if (targetEl) targetEl.value = '';
+      if (savedEl) savedEl.value = '0';
+      closeModal('goal-modal');
+      saveState();
+      render();
+      showToast('Копилка добавлена');
+    }
+
+    function topUpGoal(id, amount) {
+      const g = state.goals.find(item => item.id === id);
+      if (!g) return;
+      g.saved = Math.min(g.target, g.saved + amount);
+      saveState();
+      render();
+      showToast(`+${fmt(amount)} в «${g.title}»`);
+    }
+
+    function deleteGoal(id) {
+      state.goals = state.goals.filter(item => item.id !== id);
+      saveState();
+      render();
+    }
+
+    function updatePct(key, rawVal) {
+      const val = Math.max(0, Math.min(100, Math.round(Number(rawVal) || 0)));
+      const others = ['basket', 'free', 'target'].filter(k => k !== key);
+      const rest = 100 - val;
+      const otherSum = state.pct[others[0]] + state.pct[others[1]];
+      state.pct[key] = val;
+      if (otherSum === 0) {
+        state.pct[others[0]] = Math.floor(rest / 2);
+        state.pct[others[1]] = rest - state.pct[others[0]];
+      } else {
+        state.pct[others[0]] = Math.round((state.pct[others[0]] / otherSum) * rest);
+        state.pct[others[1]] = rest - state.pct[others[0]];
+      }
+      saveState();
+      render();
+    }
+
+    function updateBudgetNumbers() {
+      const inc = document.getElementById('cfg-income');
+      const mand = document.getElementById('cfg-mandatory');
+      const res = document.getElementById('cfg-reserve');
+      if (inc) state.income = Math.max(0, Math.round(Number(inc.value) || 0));
+      if (mand) state.mandatory = Math.max(0, Math.round(Number(mand.value) || 0));
+      if (res) state.reserve = Math.max(0, Math.round(Number(res.value) || 0));
+      saveState();
+      render();
+      showToast('Параметры бюджета обновлены');
+    }
+
+    function setTheme(theme) {
+      state.theme = theme;
+      applyAppearance();
+      saveState();
+      render();
+    }
+
+    function setAccent(accent) {
+      state.accent = accent;
+      applyAppearance();
+      saveState();
+      render();
+    }
+
+    function resetMonthSpending() {
+      state.spent = { basket: 0, free: 0, target: 0 };
+      state.extraIncome = 0;
+      state.transactions = [];
+      saveState();
+      render();
+      showToast('Новый месяц: расходы обнулены');
+    }
+
+    function renderToday(m) {
+      const txHtml = state.transactions.length
+        ? state.transactions.slice(0, 6).map(t => `
+          <div class="flex items-center justify-between py-2.5 border-b border-white/[0.06] last:border-0">
+            <div>
+              <div class="text-xs font-bold text-[#F3EFE6]">${t.title}</div>
+              <div class="text-[10px] text-[#9A958C]">${t.date}</div>
+            </div>
+            <div class="text-xs font-extrabold ${t.type === 'income' ? 'accent-text' : 'text-[#F3EFE6]'}">
+              ${t.type === 'income' ? '+' : '−'}${fmt(t.amount)}
+            </div>
+          </div>
+        `).join('')
+        : `<div class="text-xs text-[#9A958C] py-3 text-center">Пока нет записей за сегодня</div>`;
+
+      return `
+        <div class="space-y-4 animate-fade-in">
+          <!-- Главная карточка лимита на день -->
+          <div class="bg-[#11151B] border border-white/[0.08] rounded-3xl p-5 shadow-lg">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#9A958C]">Можно тратить сегодня</span>
+              <span class="px-2.5 py-0.5 rounded-full accent-bg-soft border text-[10px] font-extrabold accent-text">
+                Осталось ${m.daysLeft} дн.
+              </span>
+            </div>
+            <div class="text-4xl font-extrabold tracking-tight text-[#F3EFE6] my-1">${fmt(m.dailyLimit)}</div>
+            <div class="text-xs text-[#9A958C] mb-4">
+              Доступный пул до конца месяца: <strong class="text-[#F3EFE6]">${fmt(m.totalPoolLeft)}</strong>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="openModal('balance-modal')" class="btn-smooth py-2.5 px-3 rounded-2xl bg-[#161B23] border border-white/[0.08] text-xs font-bold text-[#F3EFE6]">
+                Сверить карту
+              </button>
+              <button type="button" onclick="openModal('income-modal')" class="btn-smooth py-2.5 px-3 rounded-2xl accent-bg-soft border text-xs font-extrabold accent-text">
+                + Пришли деньги
+              </button>
+            </div>
+          </div>
+
+          <!-- Быстрый ввод расхода -->
+          <div class="bg-[#11151B] border border-white/[0.08] rounded-3xl p-4">
+            <div class="text-xs font-extrabold text-[#F3EFE6] mb-3">Записать расход</div>
+            <div class="flex gap-2 mb-3">
+              <button type="button" onclick="addExpense(300, 'basket', 'Кофе / перекус')" class="btn-smooth flex-1 py-2 rounded-xl bg-[#161B23] border border-white/[0.08] text-xs font-bold text-[#F3EFE6]">−300 ₽</button>
+              <button type="button" onclick="addExpense(1000, 'basket', 'Продукты')" class="btn-smooth flex-1 py-2 rounded-xl bg-[#161B23] border border-white/[0.08] text-xs font-bold text-[#F3EFE6]">−1 000 ₽</button>
+              <button type="button" onclick="addExpense(2500, 'free', 'Покупка')" class="btn-smooth flex-1 py-2 rounded-xl bg-[#161B23] border border-white/[0.08] text-xs font-bold text-[#F3EFE6]">−2 500 ₽</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mb-2.5">
+              <input id="quick-expense-amt" type="number" inputmode="numeric" placeholder="Сумма ₽" class="w-full text-sm font-extrabold text-[#F3EFE6] bg-[#161B23] border border-white/[0.1] rounded-xl px-3 py-2.5 focus:outline-none" />
+              <select id="quick-expense-cat" class="w-full text-xs font-bold text-[#F3EFE6] bg-[#161B23] border border-white/[0.1] rounded-xl px-2.5 py-2.5 focus:outline-none">
+                <option value="basket">Еда и быт</option>
+                <option value="free">Свободные</option>
+                <option value="target">Целевой фонд</option>
+              </select>
+            </div>
+            <div class="flex gap-2">
+              <input id="quick-expense-note" type="text" placeholder="Комментарий (необязательно)" class="flex-1 text-xs font-medium text-[#F3EFE6] bg-[#161B23] border border-white/[0.1] rounded-xl px-3 py-2.5 focus:outline-none" />
+              <button type="button" onclick="submitQuickExpense()" class="btn-smooth px-4 py-2.5 rounded-xl accent-bg-solid font-extrabold text-xs">
+                Внести
+              </button>
+            </div>
+          </div>
+
+          <!-- Остатки по фондам -->
+          <div class="bg-[#11151B] border border-white/[0.08] rounded-3xl p-4 space-y-3">
+            <div class="text-xs font-extrabold text-[#F3EFE6]">Остатки по фондам</div>
+            ${renderFundBar('Потребительская корзина', m.remBasket, m.planBasket)}
+            ${renderFundBar('Свободный остаток', m.remFree, m.planFree)}
+            ${renderFundBar('Целевой фонд', m.remTarget, m.planTarget)}
+          </div>
+
+          <!-- История операций -->
+          <div class="bg-[#11151B] border border-white/[0.08] rounded-3xl p-4">
+            <div class="text-xs font-extrabold text-[#F3EFE6] mb-1">Последние операции</div>
+            ${txHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFundBar(title, rem, plan) {
+      const safePlan = Math.max(1, plan);
+      const pct = Math.max(0, Math.min(100, Math.round((rem / safePlan) * 100)));
+      const isOver = rem < 0;
+      return `
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="font-semibold text-[#F3EFE6]">${title}</span>
+            <span class="font-extrabold ${isOver ? 'text-[#F97316]' : 'accent-text'}">${fmt(rem)} <span class="text-[#9A958C] font-normal">/ ${fmt(plan)}</span></span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[#161B23] overflow-hidden">
+            <div class="h-full rounded-full ${isOver ? 'bg-[#F97316]' : 'accent-bg-solid'}" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPlan(m) {
+      return `
+        <div class="space-y-4 animate-fade-in">
+          <div class="bg-[#11151B] border border-white/[0.08] rounded-3xl p-4">
+            <div class="text-sm font-extrabold text-[#F3EFE6] mb-1">Структура месяца</div>
+            <p class="text-xs text-[#9A958C] mb-4">Укажите доход, обязательные платежи и резерв — остаток автоматически распределится по фондам.</p>
+
+            <div class="space-y-3">
+              <div>
+                <label class="block text-[11px] font-bold text-[#9A958C] uppercase mb-1">Базовый доход в месяц (₽)</label>
+                <input id="cfg-income" type="number" inputmode="numeric" value="${state.income}" onchange="updateBudgetNumbers()" class="w-full text-base font-extrabold text-[#F3EFE6] bg-[#161B23] border border-white/[0.1] rounded-2xl px-3.5 py-2.5 focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-[#9A958C] uppercase mb-1">Обязательные (₽)</label>
+                  <input id="cfg-mandatory" type="number" inputmode="numeric" value="${state.mandatory}" onchange="updateBudgetNumbers()" class="w-full text-sm font-extrabold text-[#F3EFE6] bg-[#161B23] border border-white/[0.1] rounded-2xl px-3.5 py-2.5 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-[#9A958C] uppercase mb-1">В копилку (₽)</label>
+                  <input id="cfg-reserve" type="number" inputmode="numeric" value="${state.reserve}" onchange="updateBudgetNumbers()" class="w-full text-sm font-extrabold text-[#F3EFE6] bg-[#161B23] border border-white/[0.1] rounded-2xl px-3.5 py-2.5 focus:outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
+              <span class="text-[#9A958C]">К распределению на жизнь:</span>
+              <span class="font-extrabold text-sm accent-text">${fmt(m.distributable)}</span>
+            </div>
+          </div>
+
+          <div class="bg-[#11151B] border border-white/[0.08] rounded-3xl p-4 space-y-4">
+            <div class="text-sm font-extrabold text-[#F3EFE6]">Пропорции фондов (сумма 100%)</div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-[#F3EFE6]">Еда и быт (${state.pct.basket}%)</span>
+                <span class="accent-text">${fmt(m.planBasket)}</span>
+              </div>
+              <input type="range" min="0" max="100" value="${state.pct.basket}" oninput="updatePct('basket', this.value)" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-[#F3EFE6]">Свободный остаток (${state.pct.free}%)</span>
+                <span class="accent-text">${fmt(m.planFree)}</span>
+              </div>
+              <input type="range" min="0" max="100" value="${state.pct.free}" oninput="updatePct('free', this.value)" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-[#F3EFE6]">Целевой фонд (${state.pct.target}%)</span>
+                <span class="accent-text">${fmt(m.planTarget)}</span>
+              </div>
+              <input type="range" min="0" max="100" value="${state.pct.target}" oninput="updatePct('target', this.value)" class="w-full" />
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScenarios(m) {
+      const sim = Math.max(0, Number(state.simAmount) || 0);
+      const newPool = m.totalPoolLeft - sim;
+      const newDaily = Math.floor(Math.max(0, newPool) / m.daysLeft);
+
+      const goalsHtml = state.goals.map(g => {
+        const pct = Math.min(100, Math.round((g.saved / Math.max(1, g.target)) * 100));
+        return `
+          <div class="bg-[#161B23] border border-white/[0.08] rounded-2xl p-3.5">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold text-[#F3EFE6]">${g.title}</span>
+              <button type="button" onclick="deleteGoal(${g.id})" class="text-[11px] text-[#9A958C] hover:text-[#F97316]">Удалить</button>
+            </div>
+            <div class="text-xs text-[#9A958C] mb-2">
+              Накоплено <strong class="accent-text">${fmt(g.saved)}</strong> из ${fmt(g.target)} (${pct}%)
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#090B0E] overflow-hidden mb-3">
+              <div class="h-full rounded-full accent-bg-solid" style="width: ${pct}%"></div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="topUpGoal(${g.id}, 2000)" class="btn-smooth flex-1 py-1.5 rounded-xl bg-[#11151B] border border-white/[0.08] text-[11px] font-bold text-[#F3EFE6]">+2 000 ₽</button>
+              <button type="button" onclick="topUpGoal(${g.id}, 5000)" class="btn-smooth flex-1 py-1.5 rounded-xl accent-bg-soft border text-[11px] font-extrabold accent-text">+5 000 ₽</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-4 animate-fade-in">
+          <!-- Симулятор «Что если» -->
+          <div class="bg-[#11151B] border border-white/[0.08] rounded-3xl p-4">
+            <div class="text-sm font-extrabold text-[#F3EFE6] mb-1">Симулятор «Что если?»</div>
+            <p class="text-xs text-[#9A958C] mb-3">Проверьте, как крупная покупка повлияет на дневной лимит до конца месяца.</p>
+
+            <div class="flex justify-between items-center text-xs font-bold mb-2">
+              <span class="text-[#9A958C]">Сумма покупки:</span>
+              <span class="text-base font-extrabold text-[#F3EFE6]">${fmt(sim)}</span>
+            </div>
+            <input type="range" min="0" max="${Math.max(50000, m.totalPoolLeft)}" step="1000" value="${sim}" oninput="state.simAmount = Number(this.value); render();" class="w-full mb-4" />
+
+            <div class="p-3 rounded-2xl bg-[#161B23] border border-white/[0.08] flex items-center justify-between">
+              <div>
+                <div class="text-[11px] text-[#9A958C]">Новый лимит на день</div>
+                <div class="text-lg font-extrabold ${newPool < 0 ? 'text-[#F97316]' : 'accent-text'}">
+                  ${newPool < 0 ? 'Не хватает ' + fmt(Math.abs(newPool)) : fmt(newDaily) + ' / день'}
+                </div>
+              </div>
+              <div class="text-right text-[11px] text-[#9A958C]">
+                Было:<br><strong class="text-[#F3EFE6]">${fmt(m.dailyLimit)}</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Целевые копилки -->
+          <div class="bg-[#11151B] border border-white/[0.08] rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-extrabold text-[#F3EFE6]">Целевые копилки</div>
+              <button type="button" onclick="openModal('goal-modal')" class="btn-smooth px-3 py-1.5 rounded-xl accent-bg-solid text-xs font-extrabold">
+                + Цель
+              </button>
+            </div>
+            ${goalsHtml || '<div class="text-xs text-[#9A958C] py-2">Добавьте первую финансовую цель</div>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSettings() {
+      return `
+        <div class="space-y-4 animate-fade-in">
+          <div class="bg-[#11151B] border border-white/[0.08] rounded-3xl p-4 space-y-4">
+            <div class="text-sm font-extrabold text-[#F3EFE6]">Оформление</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="setTheme('dark')" class="btn-smooth py-2.5 rounded-2xl border text-xs font-extrabold ${state.theme === 'dark' ? 'accent-bg-soft accent-text' : 'bg-[#161B23] border-white/[0.08] text-[#9A958C]'}">
+                Тёмная тема
+              </button>
+              <button type="button" onclick="setTheme('light')" class="btn-smooth py-2.5 rounded-2xl border text-xs font-extrabold ${state.theme === 'light' ? 'accent-bg-soft accent-text' : 'bg-[#161B23] border-white/[0.08] text-[#9A958C]'}">
+                Светлая тема
+              </button>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold text-[#9A958C] mb-2">Акцентный цвет</div>
+              <div class="grid grid-cols-4 gap-2">
+                ${Object.entries(ACCENTS).map(([key, val]) => `
+                  <button type="button" onclick="setAccent('${key}')" class="btn-smooth py-2.5 rounded-xl border flex items-center justify-center ${state.accent === key ? 'accent-border-active bg-[#161B23]' : 'border-white/[0.08] bg-[#161B23]'}">
+                    <span class="w-4 h-4 rounded-full" style="background:${val.main}"></span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[#11151B] border border-white/[0.08] rounded-3xl p-4 space-y-3">
+            <div class="text-sm font-extrabold text-[#F3EFE6]">Управление периодом</div>
+            <p class="text-xs text-[#9A958C]">Когда начнётся новый расчётный месяц, обнулите текущие расходы одним нажатием.</p>
+            <button type="button" onclick="resetMonthSpending()" class="btn-smooth w-full py-3 rounded-2xl bg-[#161B23] border border-white/[0.1] text-xs font-extrabold text-[#F3EFE6]">
+              Начать новый месяц (обнулить траты)
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const container = document.getElementById('main-content');
+      if (!container) return;
+      const m = getBudgetMetrics();
+      if (state.tab === 'plan') {
+        container.innerHTML = renderPlan(m);
+      } else if (state.tab === 'ai') {
+        container.innerHTML = renderScenarios(m);
+      } else if (state.tab === 'settings') {
+        container.innerHTML = renderSettings();
+      } else {
+        container.innerHTML = renderToday(m);
+      }
+    }
+
+    applyAppearance();
+    updateNavUI();
+    render();
+  </script>
+</body>
+</html>
